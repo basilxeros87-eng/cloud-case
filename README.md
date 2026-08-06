@@ -3,8 +3,8 @@
 **The independent, open-source second opinion on cloud cost claims.**
 
 CloudCase audits the assumptions that vendor tools omit or bury in cloud migration
-business cases and cost estimates. It takes a proposal — "move these servers to Azure,
-save $900,000 over five years" — independently recalculates it, and shows exactly where
+business cases and cost estimates. It takes a proposal, "move these servers to Azure,
+save $900,000 over five years," independently recalculates it, and shows exactly where
 the real number differs from the claimed one.
 
 No existing tool independently audits someone else's business case for these gaps.
@@ -33,7 +33,7 @@ Azure Migrate silently computes all SQL compute "with Azure Hybrid Benefit" by d
 ([Microsoft Learn](https://learn.microsoft.com/en-us/azure/migrate/concepts-business-case-calculation?view=migrate)).
 
 CloudCase validates AHB eligibility, BYOL vs License Included cost impact, dual-use rights
-timing, and Software Assurance status — the exact errors that drive six-figure
+timing, and Software Assurance status, the exact errors that drive six-figure
 miscalculations. SQL Server findings account for 40–55% of total Microsoft audit exposure
 at enterprises ([Reveal Compliance](https://revealcompliance.com/blog/microsoft-sql-server-licensing)).
 SQL Server 2022 Enterprise costs $15,123 per 2-core pack, with a minimum of 4 cores per
@@ -113,7 +113,7 @@ is planned but not yet built.**
   the trust mechanism — the same model used by [Infracost](https://github.com/infracost/infracost)
   (open-source CLI, paid CI integration) and [Prowler](https://github.com/prowler-cloud/prowler)
   (open-source CLI, paid hosted platform).
-- **Planned (not yet built)**: a single hosted page — upload a proposal JSON or SQL Server
+- **Planned (not yet built)**: a single hosted page. Upload a proposal JSON or SQL Server
   inventory CSV, pay a per-report fee via Stripe Checkout, receive a formatted PDF report.
   No login, no accounts, no dashboard. Same engine, same math, just doesn't require
   installing Python.

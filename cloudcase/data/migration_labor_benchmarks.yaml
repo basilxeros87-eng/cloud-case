@@ -1,0 +1,20 @@
+# Migration labor cost benchmarks, for calibrating a "does this labor estimate
+# look plausible" check. Corresponds to methodology doc Section 5.
+#
+# source_tier: secondary_benchmark for all entries — there's no vendor pricing
+# page for consulting labor, so this can never be primary_source the way
+# egress or SQL licensing rules can be.
+
+metadata:
+  methodology_version: "0.1"
+  last_verified: "2026-08-05"
+  source_tier: secondary_benchmark
+  source_urls:
+    - "https://squareops.com/blog/cloud-migration-cost-estimation-framework/"
+    - "https://cloudaware.com/blog/cloud-migration-costs/"
+
+benchmarks:
+  simple_per_workload_low: 3000
+  simple_per_workload_high: 8000
+  labor_share_of_total_migration_cost_low: 0.40
+  labor_share_of_total_migration_cost_high: 0.60

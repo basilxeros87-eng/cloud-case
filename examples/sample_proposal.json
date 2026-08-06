@@ -1,0 +1,49 @@
+{
+  "onprem": {
+    "hardware_capex": 1200000,
+    "useful_life_years": 5,
+    "annual_power_cooling": 150000,
+    "annual_facility": 80000,
+    "annual_licensing": 200000,
+    "annual_support": 120000,
+    "annual_it_labor": 400000,
+    "contingency_pct": 0.05
+  },
+  "cloud": {
+    "annual_compute_cost_ondemand": 700000,
+    "annual_storage_cost": 80000,
+    "egress_gb_per_month": 8000,
+    "egress_provider": "azure",
+    "annual_support_plan_cost": 40000,
+    "annual_cloud_ops_labor": 150000,
+    "discount": {
+      "provider": "azure",
+      "commitment_term_years": 3,
+      "assumed_discount_pct": 0.40,
+      "is_contractually_confirmed": false
+    },
+    "sql_server": {
+      "edition": "enterprise",
+      "on_prem_cores": 32,
+      "software_assurance_active": true,
+      "licensing_approach": "azure_hybrid_benefit",
+      "target_tier": "general_purpose",
+      "dual_use_days_planned": 270
+    }
+  },
+  "migration": {
+    "inventory_server_count": 40,
+    "stated_labor_cost": null,
+    "other_one_time_costs": 100000,
+    "dual_running_months": null
+  },
+  "financials": {
+    "horizon_years": 5,
+    "discount_rate_annual": null,
+    "usage_growth_rate_annual": 0.05
+  },
+  "proposal": {
+    "claimed_total_savings": 900000,
+    "claimed_breakeven_years": 1.5
+  }
+}

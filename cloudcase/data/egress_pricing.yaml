@@ -1,0 +1,85 @@
+# Data egress / network transfer pricing.
+# Corresponds to CloudCase_Calculation_Methodology_v0.1.md Section 4.2.
+# `null` for upper_bound_gb means "no upper bound" (infinity).
+#
+# source_tier values used throughout this file and the others in this folder:
+#   primary_source       — confirmed directly against the vendor's own pricing page
+#   secondary_benchmark   — from industry summaries/aggregators, not yet cross-checked
+#   design_choice          — a CloudCase modeling decision, not an external fact
+
+metadata:
+  methodology_version: "0.1"
+  last_verified: "2026-08-05"
+
+providers:
+  aws:
+    source_tier: primary_source          # free-tier amount + aggregation rule only
+    detail_source_tier: secondary_benchmark  # the per-GB tier breakdown below this line
+    source_url: "https://aws.amazon.com/ec2/pricing/on-demand/"
+    secondary_source_url: "https://egresscost.com/compare/"
+    region: "global (aggregated across AWS services/regions, excl. China & GovCloud)"
+    notes: "Free-tier amount (100GB) and cross-service aggregation rule confirmed directly on AWS's own pricing page. The detailed per-GB tiers below are NOT yet confirmed the same way — AWS renders that table dynamically and it wasn't captured on direct fetch."
+    tiers:
+      - {upper_bound_gb: 100, rate_per_gb: 0.0}
+      - {upper_bound_gb: 10000, rate_per_gb: 0.09}
+      - {upper_bound_gb: 50000, rate_per_gb: 0.085}
+      - {upper_bound_gb: 150000, rate_per_gb: 0.07}
+      - {upper_bound_gb: null, rate_per_gb: 0.05}
+
+  azure_na_eu:
+    source_tier: primary_source
+    source_url: "https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
+    region: "North America, Europe"
+    notes: "Confirmed directly. These were already correct in an earlier draft, which only covered this one region."
+    tiers:
+      - {upper_bound_gb: 100, rate_per_gb: 0.0}
+      - {upper_bound_gb: 10100, rate_per_gb: 0.087}
+      - {upper_bound_gb: 50100, rate_per_gb: 0.083}
+      - {upper_bound_gb: 150100, rate_per_gb: 0.07}
+      - {upper_bound_gb: null, rate_per_gb: 0.05}
+
+  azure_asia_mea:
+    source_tier: primary_source
+    source_url: "https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
+    region: "Asia (excl. China), Australia, Middle East/Africa"
+    notes: "Confirmed directly. Missing from the original draft, which wrongly applied the NA/EU rate globally."
+    tiers:
+      - {upper_bound_gb: 100, rate_per_gb: 0.0}
+      - {upper_bound_gb: 10100, rate_per_gb: 0.12}
+      - {upper_bound_gb: 50100, rate_per_gb: 0.085}
+      - {upper_bound_gb: 150100, rate_per_gb: 0.082}
+      - {upper_bound_gb: null, rate_per_gb: 0.08}
+
+  azure_south_america:
+    source_tier: primary_source
+    source_url: "https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
+    region: "South America"
+    notes: "Confirmed directly. Roughly double the NA/EU rate at the entry tier — the same gap the original draft missed."
+    tiers:
+      - {upper_bound_gb: 100, rate_per_gb: 0.0}
+      - {upper_bound_gb: 10100, rate_per_gb: 0.181}
+      - {upper_bound_gb: 50100, rate_per_gb: 0.175}
+      - {upper_bound_gb: 150100, rate_per_gb: 0.17}
+      - {upper_bound_gb: null, rate_per_gb: 0.16}
+
+  gcp:
+    source_tier: primary_source
+    source_url: "https://cloud.google.com/network-tiers/pricing"
+    region: "Premium Tier (default)"
+    notes: "Confirmed directly. An earlier draft wrongly assumed a 100GB free tier here, copied from AWS/Azure without checking GCP separately — the real free allowance is roughly 1 GiB."
+    tiers:
+      - {upper_bound_gb: 1, rate_per_gb: 0.0}
+      - {upper_bound_gb: 1000, rate_per_gb: 0.12}
+      - {upper_bound_gb: 10000, rate_per_gb: 0.11}
+      - {upper_bound_gb: null, rate_per_gb: 0.08}
+
+  gcp_standard:
+    source_tier: primary_source
+    source_url: "https://cloud.google.com/network-tiers/pricing"
+    region: "Standard Tier"
+    notes: "Confirmed directly. An earlier draft modeled this as a flat rate; it's genuinely tiered."
+    tiers:
+      - {upper_bound_gb: 200, rate_per_gb: 0.0}
+      - {upper_bound_gb: 10240, rate_per_gb: 0.085}
+      - {upper_bound_gb: 153600, rate_per_gb: 0.065}
+      - {upper_bound_gb: null, rate_per_gb: 0.045}

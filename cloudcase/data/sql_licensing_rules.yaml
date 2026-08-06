@@ -1,0 +1,30 @@
+# SQL Server licensing rules — Azure Hybrid Benefit and License Mobility.
+# Corresponds to methodology doc Section 8. All entries here are
+# source_tier: primary_source, confirmed directly against Microsoft's own
+# documentation — this is the highest-stakes module, so it gets the highest
+# sourcing bar.
+
+metadata:
+  methodology_version: "0.1"
+  last_verified: "2026-08-05"
+  source_tier: primary_source
+  source_urls:
+    - "https://learn.microsoft.com/en-us/azure/azure-sql/azure-hybrid-benefit?view=azuresql"
+    - "https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/licensing-model-azure-hybrid-benefit-ahb-change?view=azuresql"
+
+# Azure Hybrid Benefit for Azure SQL Database / Managed Instance (PaaS) only.
+# Value = vCores granted per 1 on-premises core.
+ahb_vcores_per_core_paas:
+  enterprise_general_purpose: 4.0
+  enterprise_business_critical: 1.0
+  standard_general_purpose: 1.0
+  standard_business_critical: 0.25   # 4 on-prem cores -> 1 vCore; the ratio an earlier draft got wrong
+
+ahb_dual_use_max_days: 180
+
+# License Mobility through Software Assurance: confirmed authorized destinations
+# for SQL Server specifically. Anything not listed here should be flagged as
+# unverified rather than assumed eligible.
+license_mobility_confirmed_targets:
+  - azure
+  - aws

@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+sdist/
+wheels/
+*.whl
+pip-wheel-metadata/
+share/python-wheels/
+installs/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# Testing
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# CloudCase-specific
+# Keep sample proposals and test data tracked, but ignore any real proposals
+# uploaded during testing or real client data
+real_proposals/
+client_data/
+output/
+*.pdf
+
+# Internal research and session artifacts (not part of the open-source repo)
+cloud_advisory_market_research_findings.md
+cloud_migration_proposal_pain_points_research.md
+pricing_benchmarks_cloud_advisory_and_tools.md
+validation_posts.md
+aws_sample.pdf
+scripts/
+current_session_context/
+branched_contexts/
+cloud_research/
+memory/
+skills/
+uploaded_attachments/
+
+# Environment / secrets
+.env
+.env.local
+*.key
+*.pem
+config.local.yaml

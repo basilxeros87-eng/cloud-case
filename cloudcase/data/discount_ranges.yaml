@@ -1,0 +1,23 @@
+# Typical committed-discount ranges vs. on-demand pricing, by provider and term.
+# Corresponds to methodology doc Section 4.1.
+#
+# ALL entries in this file are source_tier: secondary_benchmark — sourced from
+# aggregator sites (Holori, Usage.ai), not yet cross-checked against each
+# provider's own committed-discount pricing page. Used only to sanity-check
+# a proposal's assumed discount, never to compute the base case (the base
+# case only uses a discount if the customer confirms an active, signed
+# commitment — see discounts.py).
+
+metadata:
+  methodology_version: "0.1"
+  last_verified: "2026-08-05"
+  source_tier: secondary_benchmark
+  notes: "Not yet re-verified against AWS/Azure/GCP's own committed-discount pricing pages, unlike the egress and SQL licensing files in this folder."
+
+ranges:
+  - {provider: aws, term_years: 1, low: 0.30, high: 0.40, source_url: "https://holori.com/aws-savings-plans-vs-reserved-instances-which-should-you-choose-in-2026/"}
+  - {provider: aws, term_years: 3, low: 0.50, high: 0.65, source_url: "https://holori.com/aws-savings-plans-vs-reserved-instances-which-should-you-choose-in-2026/"}
+  - {provider: azure, term_years: 1, low: 0.20, high: 0.45, source_url: "https://www.usage.ai/blogs/azure/compare/reservations-vs-savings-plans/"}
+  - {provider: azure, term_years: 3, low: 0.25, high: 0.72, source_url: "https://www.usage.ai/blogs/azure/compare/reservations-vs-savings-plans/"}
+  - {provider: gcp, term_years: 1, low: 0.34, high: 0.40, source_url: "https://www.usage.ai/blogs/aws/guides/multi-cloud-savings-plan-strategy/"}
+  - {provider: gcp, term_years: 3, low: 0.50, high: 0.58, source_url: "https://www.usage.ai/blogs/aws/guides/multi-cloud-savings-plan-strategy/"}
